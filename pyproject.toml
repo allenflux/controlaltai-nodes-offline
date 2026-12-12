@@ -1,0 +1,15 @@
+[project]
+name = "controlaltai-nodes-offline"
+description = "Offline-ready, memory-guarded repackaging of ControlAltAI-Nodes with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "1.1.5"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/controlaltai-nodes-offline"
+Upstream = "https://github.com/gseth/ControlAltAI-Nodes.git"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "ControlAltAI-Nodes (Offline)"
+Icon = ""
