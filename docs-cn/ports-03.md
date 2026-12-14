@@ -1,4 +1,4 @@
-# ControlAltAI-Nodes · 接线图册
+# ControlAltAI Nodes · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-02.md)
 
@@ -13,17 +13,7 @@
 
 工作流标识 `TwoWaySwitch`　·　菜单 `ControlAltAI Nodes/Logic`
 
-```mermaid
-flowchart LR
-    N["Switch (Two Way)"]
-    A["selection_setting · INT"] -->|必填| N
-    B["input_1 · *<br/>input_2 · *"] -->|可选| N
-    N -->|输出| Z["output · *"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Switch (Two Way) · 接线图](art/node-021.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -38,17 +28,7 @@ flowchart LR
 
 工作流标识 `TextBridge`　·　菜单 `ControlAltAI Nodes/Utility`
 
-```mermaid
-flowchart LR
-    N["Text Bridge"]
-    A["text_input · STRING"] -->|必填| N
-    B["passthrough_text · STRING"] -->|可选| N
-    N -->|输出| Z["text_output · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Text Bridge · 接线图](art/node-022.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

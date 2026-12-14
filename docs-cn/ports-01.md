@@ -1,4 +1,4 @@
-# ControlAltAI-Nodes · 接线图册
+# ControlAltAI Nodes · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[下一页](ports-02.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `FluxResolutionNode`　·　菜单 `ControlAltAI Nodes/Flux`
 
-```mermaid
-flowchart LR
-    N["Flux Resolution Calc"]
-    A["megapixel · COMBO<br/>aspect_ratio · COMBO<br/>divisible_by · COMBO<br/>custom_ratio · BOOLEAN"] -->|必填| N
-    B["custom_aspect_ratio · STRING"] -->|可选| N
-    N -->|输出| Z["width · INT<br/>height · INT<br/>resolution · STRING<br/>preview · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Flux Resolution Calc · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -53,15 +43,7 @@ flowchart LR
 
 工作流标识 `FluxSampler`　·　菜单 `ControlAltAI Nodes/Flux`
 
-```mermaid
-flowchart LR
-    N["Flux Sampler"]
-    A["model · MODEL<br/>conditioning · CONDITIONING<br/>latent_image · LATENT<br/>sampler_name · COMBO<br/>另有 4 项"] -->|必填| N
-    N -->|输出| Z["latent · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Flux Sampler · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -81,15 +63,7 @@ flowchart LR
 
 工作流标识 `FluxUnionControlNetApply`　·　菜单 `ControlAltAI Nodes/Flux`
 
-```mermaid
-flowchart LR
-    N["Flux Union ControlNet Apply"]
-    A["conditioning · CONDITIONING<br/>control_net · CONTROL_NET<br/>image · IMAGE<br/>union_controlnet_type · COMBO<br/>另有 4 项"] -->|必填| N
-    N -->|输出| Z["CONDITIONING<br/>VAE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Flux Union ControlNet Apply · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -110,15 +84,7 @@ flowchart LR
 
 工作流标识 `FluxAttentionCleanup`　·　菜单 `ControlAltAI Nodes/Flux Region`
 
-```mermaid
-flowchart LR
-    N["Flux Attention Cleanup"]
-    A["any_input · *"] -->|必填| N
-    N -->|输出| Z["message · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Flux Attention Cleanup · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -131,17 +97,7 @@ flowchart LR
 
 工作流标识 `FluxAttentionControl`　·　菜单 `ControlAltAI Nodes/Flux Region`
 
-```mermaid
-flowchart LR
-    N["Flux Attention Control"]
-    A["model · MODEL<br/>condition · CONDITIONING<br/>latent_dimensions · LATENT<br/>region1 · REGION<br/>另有 3 项"] -->|必填| N
-    B["region2 · REGION<br/>feather_radius2 · FLOAT<br/>region3 · REGION<br/>feather_radius3 · FLOAT"] -->|可选| N
-    N -->|输出| Z["model · MODEL<br/>conditioning · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Flux Attention Control · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -165,17 +121,7 @@ flowchart LR
 
 工作流标识 `RegionMaskConditioning`　·　菜单 `ControlAltAI Nodes/Flux Region`
 
-```mermaid
-flowchart LR
-    N["Region Mask Conditioning"]
-    A["mask1 · MASK<br/>bbox1 · BBOX<br/>conditioning1 · CONDITIONING<br/>number_of_regions · INT<br/>另有 1 项"] -->|必填| N
-    B["mask2 · MASK<br/>bbox2 · BBOX<br/>conditioning2 · CONDITIONING<br/>strength2 · FLOAT<br/>另有 4 项"] -->|可选| N
-    N -->|输出| Z["region1 · REGION<br/>region2 · REGION<br/>region3 · REGION<br/>region_count · INT<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Region Mask Conditioning · 接线图](art/node-006.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -204,15 +150,7 @@ flowchart LR
 
 工作流标识 `RegionMaskGenerator`　·　菜单 `ControlAltAI Nodes/Flux Region`
 
-```mermaid
-flowchart LR
-    N["Region Mask Generator"]
-    A["width · INT<br/>height · INT<br/>number_of_regions · INT<br/>region1_x1 · FLOAT<br/>另有 11 项"] -->|必填| N
-    N -->|输出| Z["colored_regions_image · IMAGE<br/>bbox_preview · IMAGE<br/>mask1 · MASK<br/>mask2 · MASK<br/>另有 5 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Region Mask Generator · 接线图](art/node-007.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -247,17 +185,7 @@ flowchart LR
 
 工作流标识 `RegionMaskProcessor`　·　菜单 `ControlAltAI Nodes/Flux Region`
 
-```mermaid
-flowchart LR
-    N["Region Mask Processor"]
-    A["mask1 · MASK<br/>bbox1 · BBOX<br/>blur_radius · INT<br/>threshold · FLOAT<br/>另有 2 项"] -->|必填| N
-    B["mask2 · MASK<br/>bbox2 · BBOX<br/>mask3 · MASK<br/>bbox3 · BBOX"] -->|可选| N
-    N -->|输出| Z["processed_mask1 · MASK<br/>processed_bbox1 · BBOX<br/>processed_mask2 · MASK<br/>processed_bbox2 · BBOX<br/>另有 4 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Region Mask Processor · 接线图](art/node-008.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -286,17 +214,7 @@ flowchart LR
 
 工作流标识 `RegionMaskValidator`　·　菜单 `ControlAltAI Nodes/Flux Region`
 
-```mermaid
-flowchart LR
-    N["Region Mask Validator"]
-    A["mask1 · MASK<br/>bbox1 · BBOX<br/>number_of_regions · INT<br/>min_region_size · INT<br/>另有 1 项"] -->|必填| N
-    B["mask2 · MASK<br/>bbox2 · BBOX<br/>mask3 · MASK<br/>bbox3 · BBOX"] -->|可选| N
-    N -->|输出| Z["valid_mask1 · MASK<br/>valid_bbox1 · BBOX<br/>valid_mask2 · MASK<br/>valid_bbox2 · BBOX<br/>另有 6 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Region Mask Validator · 接线图](art/node-009.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -326,15 +244,7 @@ flowchart LR
 
 工作流标识 `RegionOverlayVisualizer`　·　菜单 `ControlAltAI Nodes/Flux Region`
 
-```mermaid
-flowchart LR
-    N["Region Overlay Visualizer"]
-    A["image · IMAGE<br/>region_preview · IMAGE<br/>opacity · FLOAT"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Region Overlay Visualizer · 接线图](art/node-010.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

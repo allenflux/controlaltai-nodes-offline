@@ -1,4 +1,4 @@
-# ControlAltAI-Nodes · 接线图册
+# ControlAltAI Nodes · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-01.md)　·　[下一页](ports-03.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `HiDreamResolutionNode`　·　菜单 `ControlAltAI Nodes/HiDream`
 
-```mermaid
-flowchart LR
-    N["HiDream Resolution"]
-    A["resolution · COMBO"] -->|必填| N
-    N -->|输出| Z["width · INT<br/>height · INT<br/>resolution · STRING<br/>preview · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![HiDream Resolution · 接线图](art/node-011.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -47,15 +39,7 @@ flowchart LR
 
 工作流标识 `GetImageSizeRatio`　·　菜单 `ControlAltAI Nodes/Image`
 
-```mermaid
-flowchart LR
-    N["Get Image Size Ratio"]
-    A["image · IMAGE"] -->|必填| N
-    N -->|输出| Z["width · INT<br/>height · INT<br/>ratio · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Get Image Size Ratio · 接线图](art/node-012.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -70,17 +54,7 @@ flowchart LR
 
 工作流标识 `NoisePlusBlend`　·　菜单 `ControlAltAI Nodes/Image`
 
-```mermaid
-flowchart LR
-    N["Noise Plus Blend"]
-    A["image · IMAGE<br/>noise_scale · FLOAT<br/>blend_opacity · INT"] -->|必填| N
-    B["mask · MASK"] -->|可选| N
-    N -->|输出| Z["blended_image_output · IMAGE<br/>noise_output · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Noise Plus Blend · 接线图](art/node-013.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -97,17 +71,7 @@ flowchart LR
 
 工作流标识 `PerturbationTexture`　·　菜单 `ControlAltAI Nodes/Image`
 
-```mermaid
-flowchart LR
-    N["Perturbation Texture"]
-    A["image · IMAGE<br/>noise_scale · FLOAT<br/>texture_strength · INT<br/>texture_type · COMBO<br/>另有 3 项"] -->|必填| N
-    B["mask · MASK<br/>seed · INT"] -->|可选| N
-    N -->|输出| Z["textured_image_output · IMAGE<br/>texture_layer · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Perturbation Texture · 接线图](art/node-014.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -129,15 +93,7 @@ flowchart LR
 
 工作流标识 `BooleanBasic`　·　菜单 `ControlAltAI Nodes/Logic`
 
-```mermaid
-flowchart LR
-    N["Boolean Basic"]
-    A["boolean · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["BOOLEAN"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Boolean Basic · 接线图](art/node-015.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -150,15 +106,7 @@ flowchart LR
 
 工作流标识 `BooleanReverse`　·　菜单 `ControlAltAI Nodes/Logic`
 
-```mermaid
-flowchart LR
-    N["Boolean Reverse"]
-    A["boolean · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["BOOLEAN"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Boolean Reverse · 接线图](art/node-016.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -171,15 +119,7 @@ flowchart LR
 
 工作流标识 `ChooseUpscaleModel`　·　菜单 `ControlAltAI Nodes/Logic`
 
-```mermaid
-flowchart LR
-    N["Choose Upscale Model"]
-    A["upscale_model_1 · UPSCALE_MODEL<br/>upscale_model_2 · UPSCALE_MODEL<br/>use_model_1 · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["upscale_model · UPSCALE_MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Choose Upscale Model · 接线图](art/node-017.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -194,15 +134,7 @@ flowchart LR
 
 工作流标识 `IntegerSettings`　·　菜单 `ControlAltAI Nodes/Logic`
 
-```mermaid
-flowchart LR
-    N["Integer Settings"]
-    A["setting · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["setting_value · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Integer Settings · 接线图](art/node-018.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -215,15 +147,7 @@ flowchart LR
 
 工作流标识 `IntegerSettingsAdvanced`　·　菜单 `ControlAltAI Nodes/Logic`
 
-```mermaid
-flowchart LR
-    N["Integer Settings Advanced"]
-    A["setting_1 · BOOLEAN<br/>setting_2 · BOOLEAN<br/>setting_3 · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["setting_value · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Integer Settings Advanced · 接线图](art/node-019.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -238,17 +162,7 @@ flowchart LR
 
 工作流标识 `ThreeWaySwitch`　·　菜单 `ControlAltAI Nodes/Logic`
 
-```mermaid
-flowchart LR
-    N["Switch (Three Way)"]
-    A["selection_setting · INT"] -->|必填| N
-    B["input_1 · *<br/>input_2 · *<br/>input_3 · *"] -->|可选| N
-    N -->|输出| Z["output · *"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Switch (Three Way) · 接线图](art/node-020.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
