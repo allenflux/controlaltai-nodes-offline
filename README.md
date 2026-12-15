@@ -1,65 +1,80 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="ControlAltAI Nodes · 用结构控制图约束画面中的主体布局"></h1>
+# ControlAltAI Nodes
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/119-aspect-ratio.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-为 Flux 和 HiDream 工作流准备分辨率、区域遮罩与采样参数。可在 Flux 分支叠加 ControlNet 和注意力控制，再通过噪声混合调整画面纹理。
+## 简介
 
-## 使用示例
+为 Flux 和 HiDream 工作流准备分辨率、区域遮罩与采样参数。
 
-![按目标画幅选择尺寸 → 准备结构控制图 → 施加结构约束 → 采样检查主体布局](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 自定义画幅比例，用 `divisible_by` 指定宽高对齐倍数
+- 调节 Union ControlNet 强度和生效区间
+- 可调整 FLUX 的注意力设置
+
+<details>
+<summary>常用参数的可选值</summary>
+
+- [Flux Resolution Calc](docs-cn/ports-01.md#node-1) · `aspect_ratio`  
+  `1:1 (Perfect Square)` · `2:3 (Classic Portrait)` · `3:4 (Golden Ratio)` · `3:5 (Elegant Vertical)` · `4:5 (Artistic Frame)` · `5:7 (Balanced Portrait)` · `5:8 (Tall Portrait)` · `7:9 (Modern Portrait)` · `9:16 (Slim Vertical)` · `9:19 (Tall Slim)` · `9:21 (Ultra Tall)` · `9:32 (Skyline)` · `3:2 (Golden Landscape)` · `4:3 (Classic Landscape)` · `5:3 (Wide Horizon)` · `5:4 (Balanced Frame)` · `7:5 (Elegant Landscape)` · `8:5 (Cinematic View)` · `9:7 (Artful Horizon)` · `16:9 (Panorama)` · `19:9 (Cinematic Ultrawide)` · `21:9 (Epic Ultrawide)` · `32:9 (Extreme Ultrawide)`
+
+</details>
+
+<a name="catalog"></a>
+
+[查看全部 22 个节点及接线图](docs-cn/nodes.md)
+
+## 示例
+
+<details>
+<summary>用结构控制图约束构图</summary>
+
+在生成前选好目标画幅，准备区域遮罩和结构控制图。使用控制网络约束主体布局时，可固定提示词与种子，逐步调整结构引导强度。
+
+相关节点　[Flux Resolution Calc](docs-cn/ports-01.md#node-1) · [Flux Union ControlNet Apply](docs-cn/ports-01.md#node-3)
+
+![用结构控制图约束构图](docs-cn/art/workflow.svg)
+
+![Flux Resolution Calc 接线图](docs-cn/art/node-001.svg)
+
+</details>
+
+<details>
+<summary>化简画幅比例</summary>
+
+将 `96 × 64` 图像的宽高比化为最简整数比。
+
+示例节点　[Get Image Size Ratio](docs-cn/ports-02.md#node-12)
+
+![化简画幅比例](docs-cn/art/node-012.svg)
+
+</details>
+
+## ComfyUI 工作流
+
+[化简画幅比例 · API JSON](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/119-aspect-ratio.json)
+
+预览文本应包含 `3:2`。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.1.8**　·　**22** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install controlaltai-nodes-offline@1.1.8 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **Flux Resolution Calc**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `Flux Union ControlNet Apply`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+---
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [Flux Resolution Calc](docs-cn/ports-01.md#node-1) | `FluxResolutionNode` | 4 / 1 | `INT` · `STRING` · `IMAGE` |
-| [Flux Sampler](docs-cn/ports-01.md#node-2) | `FluxSampler` | 8 / 0 | `LATENT` |
-| [Flux Union ControlNet Apply](docs-cn/ports-01.md#node-3) | `FluxUnionControlNetApply` | 8 / 0 | `CONDITIONING` · `VAE` |
-| [Flux Attention Cleanup](docs-cn/ports-01.md#node-4) | `FluxAttentionCleanup` | 1 / 0 | `STRING` |
-| [Flux Attention Control](docs-cn/ports-01.md#node-5) | `FluxAttentionControl` | 7 / 4 | `MODEL` · `CONDITIONING` |
-| [Region Mask Conditioning](docs-cn/ports-01.md#node-6) | `RegionMaskConditioning` | 5 / 8 | `REGION` · `INT` · `IMAGE` |
-| [Region Mask Generator](docs-cn/ports-01.md#node-7) | `RegionMaskGenerator` | 15 / 0 | `IMAGE` · `MASK` · `INT` … |
-| [Region Mask Processor](docs-cn/ports-01.md#node-8) | `RegionMaskProcessor` | 6 / 4 | `MASK` · `BBOX` · `IMAGE` … |
-| [Region Mask Validator](docs-cn/ports-01.md#node-9) | `RegionMaskValidator` | 5 / 4 | `MASK` · `BBOX` · `INT` … |
-| [Region Overlay Visualizer](docs-cn/ports-01.md#node-10) | `RegionOverlayVisualizer` | 3 / 0 | `IMAGE` |
-| [HiDream Resolution](docs-cn/ports-02.md#node-11) | `HiDreamResolutionNode` | 1 / 0 | `INT` · `STRING` · `IMAGE` |
-| [Get Image Size Ratio](docs-cn/ports-02.md#node-12) | `GetImageSizeRatio` | 1 / 0 | `INT` · `STRING` |
-| [Noise Plus Blend](docs-cn/ports-02.md#node-13) | `NoisePlusBlend` | 3 / 1 | `IMAGE` |
-| [Perturbation Texture](docs-cn/ports-02.md#node-14) | `PerturbationTexture` | 7 / 2 | `IMAGE` |
-| [Boolean Basic](docs-cn/ports-02.md#node-15) | `BooleanBasic` | 1 / 0 | `BOOLEAN` |
-| [Boolean Reverse](docs-cn/ports-02.md#node-16) | `BooleanReverse` | 1 / 0 | `BOOLEAN` |
-| [Choose Upscale Model](docs-cn/ports-02.md#node-17) | `ChooseUpscaleModel` | 3 / 0 | `UPSCALE_MODEL` |
-| [Integer Settings](docs-cn/ports-02.md#node-18) | `IntegerSettings` | 1 / 0 | `INT` |
-| [Integer Settings Advanced](docs-cn/ports-02.md#node-19) | `IntegerSettingsAdvanced` | 3 / 0 | `INT` |
-| [Switch (Three Way)](docs-cn/ports-02.md#node-20) | `ThreeWaySwitch` | 1 / 3 | `*` |
-| [Switch (Two Way)](docs-cn/ports-03.md#node-21) | `TwoWaySwitch` | 1 / 2 | `*` |
-| [Text Bridge](docs-cn/ports-03.md#node-22) | `TextBridge` | 1 / 1 | `STRING` |
-
-## 参考资料
-
-[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
+[打包说明](PACKAGING.md) · [许可协议](LICENSE)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
